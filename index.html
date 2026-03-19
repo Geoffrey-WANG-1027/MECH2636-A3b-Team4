@@ -19,9 +19,17 @@
                 extend: {
                     colors: {
                         leeds: {
-                            dark: '#0f172a', // slate-900
-                            primary: '#1e3a8a', // blue-900
-                            accent: '#38bdf8', // sky-400
+                            // blues:
+                            // dark: '#0f172a', // Dark background: slate-900
+                            // primary: '#1e3a8a', // Main color: blue-900
+                            // accent: '#38bdf8', // Accent color: sky-400
+
+                            // greens:
+                             dark: '#064e3b',    /* Deep Emerald Green: emerald-900 */
+                             // primary: '#047857', /* Main Green: emerald-700 */
+                             primary: '#1A6840',
+                             accent: '#34d399',  /* Light Emerald Green: emerald-400 */
+                             navtext: '#FBDC92' /* Custom navigation text color: amber-300 */
                         }
                     }
                 }
@@ -31,14 +39,14 @@
     <style>
         /* Custom scrollbar for code blocks */
         pre::-webkit-scrollbar { width: 8px; height: 8px; }
-        pre::-webkit-scrollbar-track { background: #1e293b; }
-        pre::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        pre::-webkit-scrollbar-track { background: #1A6840; }
+        pre::-webkit-scrollbar-thumb { background: #FBDC92; border-radius: 4px; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-leeds-dark text-white shadow-lg">
+    <nav class="sticky top-0 z-50 bg-leeds-dark text-leeds-navtext shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center gap-3">
@@ -64,13 +72,13 @@
             <span class="block">The Classy Colonoscopy</span>
             <span class="block text-leeds-primary mt-2 text-3xl sm:text-4xl md:text-5xl">Magnetic Capsule Robotic Arms Navigation System</span>
         </h1>
-        <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-500">
+        <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-600">
             Supplementary Digital Appendix for our System.
         </p>
         
         <!-- Team Members Section -->
         <div class="mt-12 lg:mt-16">
-            <h2 class="text-2xl font-bold text-slate-800 mb-8">Members & Roles</h2>
+            <h2 class="text-2xl font-bold text-leeds-navtext bg-leeds-primary mb-8">Members & Roles</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
                 <!-- CAD & 3D Design -->
                 <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-300">
@@ -156,10 +164,10 @@
     <!-- Simulation Section -->
     <section id="simulation" class="py-16 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-slate-900 mb-8 border-l-4 border-leeds-primary pl-4">1. Trajectory Simulation</h2>
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">1. Trajectory Simulation</h2>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Video Container -->
+                <!-- Left Video Container 01 -->
                 <div class="bg-white p-4 rounded-xl shadow-md border border-slate-200">
                     <h3 class="text-lg font-semibold mb-3 text-slate-700">MATLAB Kinematics Record</h3>
                     <div class="aspect-w-16 aspect-h-9 bg-slate-900 rounded-lg overflow-hidden flex items-center justify-center relative">
@@ -168,18 +176,19 @@
                             Your browser does not support the video tag.
                         </video>
                     </div>
-                    <p class="mt-3 text-sm text-slate-500">Real-time execution of the Equidistant Linear Resampling algorithm enforcing Elbow-down configuration.</p>
+                    <p class="mt-3 text-sm text-slate-500">Real-time execution of the Equidistant Linear Resampling algorithm enforcing Elbow-down configuration. Based on our design, the offset of Motor in Colon Map is (-60,-60) and Arms' Length is (250,200). Current origin of the coordinate system is at the Motor.</p>
                 </div>
 
-                <!-- Farthest Point Screenshot -->
+                <!-- Farthest Point Video Container 02 -->
                 <div class="bg-white p-4 rounded-xl shadow-md border border-slate-200">
                     <h3 class="text-lg font-semibold mb-3 text-slate-700">Farthest Reachability Check</h3>
                     <div class="aspect-w-16 aspect-h-9 bg-slate-100 rounded-lg overflow-hidden border-2 border-dashed border-slate-300 flex items-center justify-center">
-                        <!-- REPLACE the src attribute below with your actual screenshot -->
-                        <!-- Example: src="./assets/furthest_point.png" -->
-                        <img src="./assets/furthest_point.png" alt="Simulation Screenshot" class="w-full h-full object-cover">
+                        <video class="w-full h-full object-cover" controls>
+                            <source src="./assets/ReachabilityCheck.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
                     </div>
-                    <p class="mt-3 text-sm text-slate-500">Verification of Inverse Kinematics at the extremity of the physical envelope (Max extension verification).</p>
+                    <p class="mt-3 text-sm text-slate-500">Verification of Inverse Kinematics at the extremity of the physical envelope (Max extension verification). The programme pinpointed the Unreachable Points in the workspace with red markers and skipped them for Physical Continuity.</p>
                 </div>
             </div>
         </div>
@@ -188,7 +197,7 @@
     <!-- Methodology Summary Section -->
     <section id="methodology" class="py-16 bg-white border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-slate-900 mb-8 border-l-4 border-leeds-primary pl-4">2. Interpolation Methodology</h2>
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">2. Interpolation Methodology</h2>
             <div class="prose prose-slate max-w-none text-slate-600">
                 <p class="text-lg mb-6 text-justify">Due to space constraints on the physical poster, the specific logic behind our <strong>Equidistant Linear Resampling and Interpolation for Constant Velocity Trajectory Generation</strong> is detailed below.</p>
                 
@@ -209,11 +218,11 @@
     <!-- BOM Section -->
     <section id="bom" class="py-16 bg-slate-50 border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-slate-900 mb-8 border-l-4 border-leeds-primary pl-4">3. Bill of Materials (BOM)</h2>
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">3. Bill of Materials (BOM)</h2>
             
             <div class="overflow-x-auto shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
                 <table class="min-w-full divide-y divide-slate-300 bg-white">
-                    <thead class="bg-slate-800 text-white">
+                    <thead class="bg-leeds-dark text-white">
                         <tr>
                             <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold sm:pl-6">Part No.</th>
                             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Component Name</th>
@@ -339,6 +348,12 @@
                         <!-- Gears, Bearings & Couplings (G) -->
                         <tr class="hover:bg-slate-50">
                             <td class="whitespace-nowrap py-3 pl-4 pr-3 text-sm font-medium text-slate-400 sm:pl-6">n/a</td>
+                            <td class="whitespace-nowrap px-3 py-3 text-sm text-slate-700">919D23 (belt)</td>
+                            <td class="whitespace-nowrap px-3 py-3 text-sm text-center"><span class="inline-flex items-center rounded-md bg-purple-50 px-2 py-1 text-xs font-medium text-purple-700 ring-1 ring-inset ring-purple-700/10">G</span></td>
+                            <td class="whitespace-nowrap px-3 py-3 text-sm font-semibold text-slate-900 text-center">1</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="whitespace-nowrap py-3 pl-4 pr-3 text-sm font-medium text-slate-400 sm:pl-6">n/a</td>
                             <td class="whitespace-nowrap px-3 py-3 text-sm text-slate-700">919D12 (pulley)</td>
                             <td class="whitespace-nowrap px-3 py-3 text-sm text-center"><span class="inline-flex items-center rounded-md bg-purple-50 px-2 py-1 text-xs font-medium text-purple-700 ring-1 ring-inset ring-purple-700/10">G</span></td>
                             <td class="whitespace-nowrap px-3 py-3 text-sm font-semibold text-slate-900 text-center">2</td>
@@ -379,15 +394,15 @@
     <!-- Code Appendix Section -->
     <section id="code" class="py-16 bg-white border-t border-slate-200 mb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-slate-900 mb-8 border-l-4 border-leeds-primary pl-4">4. Codes Appendix</h2>
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">4. Codes Appendix</h2>
             
             <!-- Custom Tabs System -->
-            <div class="bg-slate-900 rounded-t-xl overflow-hidden flex border-b border-slate-700">
+            <div class="bg-slate-900 rounded-t-xl overflow-hidden flex border-b border-leeds-accent">
                 <button onclick="switchTab('matlab')" id="btn-matlab" class="tab-btn active-tab bg-slate-800 text-leeds-accent px-6 py-3 font-mono text-sm border-t-2 border-leeds-accent transition-colors">
                     <span class="mr-2">🔧</span> IK_Solver_Interpolation_Visualization_Simulation_v004.m
                 </button>
                 <button onclick="switchTab('arduino')" id="btn-arduino" class="tab-btn bg-slate-900 text-slate-400 hover:text-slate-200 px-6 py-3 font-mono text-sm border-t-2 border-transparent transition-colors">
-                    <span class="mr-2">⚡</span> Colonoscopy_2Motor_0Encoder_control.ino
+                    <span class="mr-2">⚡</span> Colonoscopy_1Motor_0Encoder_control.ino
                 </button>
             </div>
 
@@ -544,8 +559,8 @@ end
 </code></pre>
             </div>
 
-            <!-- Arduino Code Block -->
-            <div id="content-arduino" class="code-content hidden">
+<!-- Arduino Code Block -->
+<div id="content-arduino" class="code-content hidden">
 <pre class="rounded-b-xl m-0 shadow-lg text-sm max-h-[600px]"><code class="language-cpp">//MECH2636 Robotic Arm Motors Control Code
 //Team 4
 //Author: Ali Waseem
@@ -557,17 +572,9 @@ int motorEnablePin_1 = 4;   // pin for motor 1 enable
 int motorStepPin_2 = 5;     // pin for motor 2 step
 int motorDirPin_2 = 6;      // pin for motor 2 direction
 int motorEnablePin_2 = 7;   // pin for motor 2 enable
-
-// Microstepping pins for Motor 1 driver
-int MSPin_1_A = 9;          // pin for Motor 1 MS1
-int MSPin_2_A = 10;         // pin for Motor 1 MS2
-int MSPin_3_A = 11;         // pin for Motor 1 MS3
-
-// Microstepping pins for Motor 2 driver
-int MSPin_1_B = 12;         // pin for Motor 2 MS1
-int MSPin_2_B = 13;         // pin for Motor 2 MS2
-int MSPin_3_B = 14;         // pin for Motor 2 MS3
-
+int MSPin_1 = 9;            // pin for MS1
+int MSPin_2 = 10;           // pin for MS2
+int MSPin_3 = 11;           // pin for MS3
 int blackButtonPin = A9;    // pin for black button
 int greenButtonPin = A10;   // pin for green button
 int potPin = A8;            // pin for rotary pot
@@ -591,69 +598,25 @@ unsigned long timePassed = 0;           // Time in msec since button press
 unsigned long timeStarted;              // Time in msec when button pressed
 int buttonPressed = 0;                  // Which button pressed: 0 = neither, 1 = black, 2 = green
 
-// Set the desired microstepping mode for each motor independently. Valid options: 1, 2, 4, 8, 16
-int microstepMode_1 = 4;    // Motor 1 microstepping mode (1/4 step)
-int microstepMode_2 = 8;    // Motor 2 microstepping mode (1/8 step)
-
-// Steps per revolution for each motor (accounts for microstepping)
-int stepsPerRev_1;          // Calculated in setup()
-int stepsPerRev_2;          // Calculated in setup()
-
-// Helper function: sets MS1/MS2/MS3 pins on a given driver for the requested mode
-void setMicrostep(int ms1pin, int ms2pin, int ms3pin, int mode) {
-  switch (mode) {
-    case 1:  // Full step
-      digitalWrite(ms1pin, LOW);  digitalWrite(ms2pin, LOW);  digitalWrite(ms3pin, LOW);  break;
-    case 2:  // 1/2 step
-      digitalWrite(ms1pin, HIGH); digitalWrite(ms2pin, LOW);  digitalWrite(ms3pin, LOW);  break;
-    case 4:  // 1/4 step
-      digitalWrite(ms1pin, LOW);  digitalWrite(ms2pin, HIGH); digitalWrite(ms3pin, LOW);  break;
-    case 8:  // 1/8 step
-      digitalWrite(ms1pin, HIGH); digitalWrite(ms2pin, HIGH); digitalWrite(ms3pin, LOW);  break;
-    case 16: // 1/16 step
-      digitalWrite(ms1pin, LOW);  digitalWrite(ms2pin, LOW);  digitalWrite(ms3pin, HIGH); break;
-    case 32: // 1/32 step
-      digitalWrite(ms1pin, HIGH); digitalWrite(ms2pin, HIGH); digitalWrite(ms3pin, HIGH); break;
-    default: // Default to full step if invalid mode given
-      digitalWrite(ms1pin, LOW);  digitalWrite(ms2pin, LOW);  digitalWrite(ms3pin, LOW);  break;
-  }
-}
-
 void setup() {
   // Setup Motor 1
-  pinMode(motorDirPin_1, OUTPUT);
-  pinMode(motorEnablePin_1, OUTPUT);
-  pinMode(motorStepPin_1, OUTPUT);
+  pinMode(motorDirPin_1, OUTPUT);       // Initiates Motor 1 Direction Channel pin
+  pinMode(motorEnablePin_1, OUTPUT);    // Initiates Motor 1 Enable Channel pin
+  pinMode(motorStepPin_1, OUTPUT);      // Initiates Motor 1 Step Channel pin
   // Setup Motor 2
-  pinMode(motorDirPin_2, OUTPUT);
-  pinMode(motorEnablePin_2, OUTPUT);
-  pinMode(motorStepPin_2, OUTPUT);
-  // Setup microstepping pins - Motor 1 driver
-  pinMode(MSPin_1_A, OUTPUT);
-  pinMode(MSPin_2_A, OUTPUT);
-  pinMode(MSPin_3_A, OUTPUT);
-  // Setup microstepping pins - Motor 2 driver
-  pinMode(MSPin_1_B, OUTPUT);
-  pinMode(MSPin_2_B, OUTPUT);
-  pinMode(MSPin_3_B, OUTPUT);
+  pinMode(motorDirPin_2, OUTPUT);       // Initiates Motor 2 Direction Channel pin
+  pinMode(motorEnablePin_2, OUTPUT);    // Initiates Motor 2 Enable Channel pin
+  pinMode(motorStepPin_2, OUTPUT);      // Initiates Motor 2 Step Channel pin
+  // Setup microstepping
+  pinMode(MSPin_1, OUTPUT);             // Initiates Microstepping 1 Channel pin
+  pinMode(MSPin_2, OUTPUT);             // Initiates Microstepping 2 Channel pin
+  pinMode(MSPin_3, OUTPUT);             // Initiates Microstepping 3 Channel pin
   // Setup Button box
-  pinMode(blackButtonPin, INPUT);
-  pinMode(greenButtonPin, INPUT);
-  pinMode(potPin, INPUT);
+  pinMode(blackButtonPin, INPUT);       // Initiates Black Button
+  pinMode(greenButtonPin, INPUT);       // Initiates Green Button
+  pinMode(potPin, INPUT);               // Initiates Potentiometer
 
-  // Apply microstepping modes to each driver
-  setMicrostep(MSPin_1_A, MSPin_2_A, MSPin_3_A, microstepMode_1);
-  setMicrostep(MSPin_1_B, MSPin_2_B, MSPin_3_B, microstepMode_2);
-
-  // Calculate steps per revolution for each motor
-  stepsPerRev_1 = 200 * microstepMode_1;
-  stepsPerRev_2 = 200 * microstepMode_2;
-
-  Serial.begin(9600);
-  Serial.print("Motor 1: 1/"); Serial.print(microstepMode_1);
-  Serial.print(" step | "); Serial.print(stepsPerRev_1); Serial.println(" steps/rev");
-  Serial.print("Motor 2: 1/"); Serial.print(microstepMode_2);
-  Serial.print(" step | "); Serial.print(stepsPerRev_2); Serial.println(" steps/rev");
+  Serial.begin(9600);                   // Setup serial
 }
 
 // Main loop
@@ -684,19 +647,24 @@ void loop() {
   digitalWrite(motorEnablePin_1, LOW);    // Enable Motor 1
   digitalWrite(motorEnablePin_2, LOW);    // Enable Motor 2
 
-  //Counts the the current step motor, every dt
+  // ******** YOU SET THESE VALUES BELOW ******
+  digitalWrite(MSPin_1, LOW);             // Set microstepping pins (LOW/HIGH) per step size
+  digitalWrite(MSPin_2, HIGH);
+  digitalWrite(MSPin_3, LOW);
   stepdt = 50;                            // Time in ms between each motor step (min 10)
 
-  // ******** YOU SET THESE VALUES BELOW ******
-  int trajectory[8][2] = {               // Paste formatted trajectory here (integer motor step values)
-    {0,  0},
-    {2,  2},
-    {5,  14},
-    {2,  -8},
-    {13, 2},
-    {15, 18},
-    {19, 29},
-    {0,  0}
+  int trajectory[1611][2] = {               // Paste formatted trajectory here (integer motor step values)    
+    
+    // THERE WOULD BE 1611 ROWS OF TRAJECTORY DATA HERE, IN THE FORMAT:
+    // {theta1_1, theta2_1},
+    
+    // THEY WERE LOADED FROM THE EXCEL FILE GENERATED BY THE MATLAB CODE, 
+    // AND WOULD REPRESENT THE DESIRED ANGLE FOR EACH MOTOR AT EACH POINT IN THE TRAJECTORY.
+
+    // TO AVOID CLUTTERING THE CODE BLOCK, THE TRAJECTORY DATA HAS BEEN OMITTED FROM THIS DISPLAY.
+
+    // PLEASE FIND THEM in the FOLLOWING EXCEL FILE
+
   };
 
   lastPos = 8;        // Set to number of rows in trajectory
@@ -709,8 +677,8 @@ void loop() {
 
     timePassed = millis() - timeStarted;
 
-    desiredStep_1 = trajectory[currentPos][0]*stepsPerRev_1;
-    desiredStep_2 = trajectory[currentPos][1]*stepsPerRev_2;
+    desiredStep_1 = trajectory[currentPos][0];
+    desiredStep_2 = trajectory[currentPos][1];
 
     // Step Motor 1 toward desired position
     if (currentStep_1 < desiredStep_1) {
@@ -761,14 +729,28 @@ void loop() {
   }
 
   delay(1000);
-}    
+}
+    
 </code></pre>
+
+<!-- Download Bar -->
+                <div class="bg-slate-800 p-4 rounded-b-xl border-t border-slate-700 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <span class="text-slate-400 text-sm font-mono">
+                        <span class="text-leeds-accent">info:</span> Full 1611 points' dataset is omitted above.
+                    </span>
+                    <!-- link to Excel file (Fixed SVG namespace & Added download attribute) -->
+                    <a href="./assets/Arduino_coordinates.xlsx" target="_blank" download class="inline-flex items-center gap-2 bg-leeds-primary hover:bg-blue-800 text-white px-5 py-2 rounded-md text-sm font-medium transition-colors shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        View Full Trajectory & Coordinates with their Analysis (.xlsx)
+                    </a>
+                </div>
+
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-leeds-dark py-8 text-center text-slate-400">
+    <footer class="bg-leeds-dark py-8 text-center text-leeds-navtext">
         <p>© 2026 Yecheng WANG | Team 4 | Assignment 3b | MECH2636 Design and Manufacture 2</p>
         <p class="mt-2 text-sm">University of Leeds, School of Mechanical Engineering</p>
     </footer>
