@@ -161,10 +161,41 @@
 </header>
 
 
-    <!-- Simulation Section -->
+<!-- 3D Model show Section -->
     <section id="simulation" class="py-16 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">1. Trajectory Simulation</h2>
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">1. 3D Design Walk Around Video</h2>
+            
+            <!-- Removed grid-cols-2 to allow full width -->
+            <div class="w-full">
+                <!-- Video Container -->
+                <div class="bg-white p-4 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-lg font-semibold mb-3 text-slate-700">3D Design Walk Around Video</h3>
+                    
+                    <!-- Removed aspect-w-16 aspect-h-9 to allow natural 4:3 ratio -->
+                    <div class="bg-slate-900 rounded-lg overflow-hidden flex items-center justify-center relative w-full">
+                        
+                        <!-- Changed to h-auto to prevent cropping and maintain intrinsic ratio -->
+                        <video class="w-full h-auto" controls>
+                            <source src="./assets/3Dwalk_record.mp4" type="video/mp4">
+                            <!-- <img src="./assets/3Dwalk_record.gif" alt="3D Design Walk Around" class="w-full h-auto rounded-lg"> -->
+                            Your browser does not support the video tag.
+                        </video>
+                        
+                    </div>
+                    <p class="mt-3 text-sm text-slate-500">The Arms 1 length is 250 and Arms 2 length is 200.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>   
+
+
+
+<!-- Simulation Section -->
+    <section id="simulation" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">2. Trajectory Simulation</h2>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Left Video Container 01 -->
@@ -197,7 +228,7 @@
     <!-- Methodology Summary Section -->
     <section id="methodology" class="py-16 bg-white border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">2. Interpolation Methodology</h2>
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">3. Interpolation Methodology</h2>
             <div class="prose prose-slate max-w-none text-slate-600">
                 <p class="text-lg mb-6 text-justify">Due to space constraints on the physical poster, the specific logic behind our <strong>Equidistant Linear Resampling and Interpolation for Constant Velocity Trajectory Generation</strong> is detailed below.</p>
                 
@@ -218,7 +249,7 @@
     <!-- BOM Section -->
     <section id="bom" class="py-16 bg-slate-50 border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">3. Bill of Materials (BOM)</h2>
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">4. Bill of Materials (BOM)</h2>
             
             <div class="overflow-x-auto shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
                 <table class="min-w-full divide-y divide-slate-300 bg-white">
@@ -394,7 +425,7 @@
     <!-- Code Appendix Section -->
     <section id="code" class="py-16 bg-white border-t border-slate-200 mb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">4. Codes Appendix</h2>
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">5. Codes Appendix</h2>
             
             <!-- Custom Tabs System -->
             <div class="bg-slate-900 rounded-t-xl overflow-hidden flex border-b border-leeds-accent">
@@ -753,7 +784,7 @@ void loop() {
     <!-- Reference Section -->
     <section id="reference" class="py-16 bg-white border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">5. Reference</h2>
+            <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">6. Reference</h2>
             <div class="prose prose-slate max-w-none text-slate-600">
                 <p class="text-lg mb-6 text-justify">[1] The university of Leeds (2026). MECH Classy Colonoscopy assignment [Powerpoint slides] School of Mechanical Engineering, Minerva.</p>
             </div>
