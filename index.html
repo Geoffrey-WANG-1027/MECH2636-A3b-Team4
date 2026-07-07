@@ -147,7 +147,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
                         </svg>
                     </div>
-                    <h3 class="font-semibold text-lg text-leeds-primary mb-3">MATLAB & Website</h3>
+                    <h3 class="font-semibold text-lg text-leeds-primary mb-3">MATLAB, Website & Final Deployment</h3>
                     <ul class="text-slate-600 space-y-2">
                         <li class="flex items-center">
                             <span class="w-2 h-2 bg-slate-300 rounded-full mr-3"></span>
@@ -426,14 +426,22 @@
     <section id="code" class="py-16 bg-white border-t border-slate-200 mb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-bold text-leeds-dark mb-8 border-l-4 border-leeds-accent pl-4">5. Codes Appendix</h2>
-            
-            <!-- Custom Tabs System -->
-            <div class="bg-slate-900 rounded-t-xl overflow-hidden flex border-b border-leeds-accent">
-                <button onclick="switchTab('matlab')" id="btn-matlab" class="tab-btn active-tab bg-slate-800 text-leeds-accent px-6 py-3 font-mono text-sm border-t-2 border-leeds-accent transition-colors">
-                    <span class="mr-2">🔧</span> IK_Solver_Interpolation_Visualization_Simulation_v004.m
+
+            <p class="text-lg mb-6 text-slate-600 text-justify">Four code artefacts are archived below. The MATLAB script generates the constant step-size trajectory. The initial Arduino control framework (Ali Waseem) is retained for the record, but was not used in the final competition. The assessed run was executed with <code class="text-leeds-primary font-semibold">run_SUCCESSFUL.ino</code> — developed, deployed and parameter-tuned on the physical rig by Yecheng WANG. <code class="text-leeds-primary font-semibold">run-2fast.ino</code> was a post-success attempt at a faster run time using a coarser trajectory and shorter step delay; it did not complete successfully and is archived for reference.</p>
+
+            <!-- Custom Tabs System (2x2 grid) -->
+            <div class="rounded-t-xl overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-700 border-b border-leeds-accent">
+                <button onclick="switchTab('matlab')" id="btn-matlab" class="tab-btn active-tab bg-slate-800 text-leeds-accent px-6 py-3 font-mono text-sm border-t-2 border-leeds-accent transition-colors flex items-center gap-2 text-left min-w-0">
+                    <span class="shrink-0">🔧</span><span class="truncate">IK_Solver_Interpolation_Visualization_Simulation_v004.m</span>
                 </button>
-                <button onclick="switchTab('arduino')" id="btn-arduino" class="tab-btn bg-slate-900 text-slate-400 hover:text-slate-200 px-6 py-3 font-mono text-sm border-t-2 border-transparent transition-colors">
-                    <span class="mr-2">⚡</span> Colonoscopy_1Motor_0Encoder_control.ino
+                <button onclick="switchTab('arduino')" id="btn-arduino" class="tab-btn bg-slate-900 text-slate-400 hover:text-slate-200 px-6 py-3 font-mono text-sm border-t-2 border-transparent transition-colors flex items-center gap-2 text-left min-w-0">
+                    <span class="shrink-0">⚡</span><span class="truncate">Colonoscopy_1Motor_0Encoder_control.ino</span>
+                </button>
+                <button onclick="switchTab('final')" id="btn-final" class="tab-btn bg-slate-900 text-slate-400 hover:text-slate-200 px-6 py-3 font-mono text-sm border-t-2 border-transparent transition-colors flex items-center gap-2 text-left min-w-0">
+                    <span class="shrink-0">🏁</span><span class="truncate">run_SUCCESSFUL.ino <span class="text-emerald-400">(Final Run)</span></span>
+                </button>
+                <button onclick="switchTab('fast')" id="btn-fast" class="tab-btn bg-slate-900 text-slate-400 hover:text-slate-200 px-6 py-3 font-mono text-sm border-t-2 border-transparent transition-colors flex items-center gap-2 text-left min-w-0">
+                    <span class="shrink-0">🚀</span><span class="truncate">run-2fast.ino</span>
                 </button>
             </div>
 
@@ -767,12 +775,525 @@ void loop() {
 <!-- Download Bar -->
                 <div class="bg-slate-800 p-4 rounded-b-xl border-t border-slate-700 flex flex-col sm:flex-row justify-between items-center gap-4">
                     <span class="text-slate-400 text-sm font-mono">
-                        <span class="text-leeds-accent">info:</span> Full 1611 points' dataset is omitted above.
+                        <span class="text-leeds-accent">info:</span> Full 1611 points' dataset is omitted above.<br>
+                        <span class="text-amber-400">note:</span> Initial control framework, retained for the record — the assessed final run used <span class="text-emerald-400">run_SUCCESSFUL.ino</span> (see the Final Run tab).
                     </span>
                     <!-- link to Excel file (Fixed SVG namespace & Added download attribute) -->
                     <a href="./assets/Arduino_coordinates.xlsx" target="_blank" download class="inline-flex items-center gap-2 bg-leeds-primary hover:bg-blue-800 text-white px-5 py-2 rounded-md text-sm font-medium transition-colors shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         View Full Trajectory & Coordinates with their Analysis (.xlsx)
+                    </a>
+                </div>
+
+            </div>
+
+<!-- Final Run Arduino Code Block (final) -->
+<div id="content-final" class="code-content hidden">
+<pre class="rounded-b-xl m-0 shadow-lg text-sm max-h-[600px]"><code class="language-cpp">// MECH2636 Final Competition Run Code (SUCCESSFUL - the assessed, scored run)
+// Team 4
+// Author: Yecheng &#x27;Geoffrey&#x27; WANG
+// Deployed &amp; parameter-tuned on the physical rig
+
+// ========================================================================
+// Must be included to store the 812-row super large array in Flash memory
+#include &lt;avr/pgmspace.h&gt; // Flash memory
+// ========================================================================
+
+// 1. Pin Setup
+// ==========Motor 1============
+int motorStepPin_1 = 5;     
+int motorDirPin_1 = 6;      
+int motorEnablePin_1 = 7;   
+// ---------Motor 2--------------
+int motorStepPin_2 = 2;     
+int motorDirPin_2 = 3;      
+int motorEnablePin_2 = 4;   
+// ===============================
+int MSPin_1 = 9;            
+int MSPin_2 = 10;           
+int MSPin_3 = 11;           
+int encPhaseA_1 = 18;       
+int encPhaseB_1 = 19;       
+int encPhaseA_2 = 20;       
+int encPhaseB_2 = 21;       
+int blackButtonPin = A9;    
+int greenButtonPin = A10;   
+int potPin = A8;            
+ 
+// 2. Variables
+volatile int encCount_1 = 0;            
+volatile int encCount_2 = 0;            
+int currentStep_1 = 0;                  
+int currentStep_2 = 0;                  
+int desiredStep_1 = 0;                  
+int desiredStep_2 = 0;                  
+int currentPos = 0;                     
+int lastPos = 581; // total lines of points                       
+int stepdt = 39;     // speed control - 40 for 400-600,30 for 800                
+int buttonPressed = 0;                  
+
+// =========================================================================
+//  581 lines of {motor1, motor2} to [812][2], PROGMEM automatically Flash
+//  + positive is ACW - anti clockwise
+// =========================================================================
+const int trajectory[581][2] PROGMEM = {
+{0,0},
+{1,0},
+{2,0},
+{3,0},
+{4,-1},
+{5,-1},
+{7,-1},
+{8,-1},
+{9,-1},
+{10,-1},
+
+  // ... 568 intermediate rows omitted for display ...
+  // The complete 581-row trajectory is included in the downloadable sketch below.
+
+{53,-14},
+{55,-16},
+{57,-20}
+};
+
+// declare interrupt function
+void encInc_1();
+void encInc_2();
+
+void setup() {
+  pinMode(motorDirPin_1, OUTPUT);       
+  pinMode(motorEnablePin_1, OUTPUT);    
+  pinMode(motorStepPin_1, OUTPUT);      
+  pinMode(motorDirPin_2 , OUTPUT);      
+  pinMode(motorEnablePin_2, OUTPUT);    
+  pinMode(motorStepPin_2, OUTPUT);      
+  
+  pinMode(MSPin_1, OUTPUT);             
+  pinMode(MSPin_2, OUTPUT);             
+  pinMode(MSPin_3, OUTPUT);             
+  
+  pinMode(encPhaseA_1, INPUT);         
+  pinMode(encPhaseB_1, INPUT);         
+  pinMode(encPhaseA_2, INPUT);         
+  pinMode(encPhaseB_2, INPUT);         
+  
+  // Enable the internal pull-up resistor to prevent false triggering caused by floating button levels.
+  pinMode(blackButtonPin, INPUT_PULLUP);      
+  pinMode(greenButtonPin, INPUT_PULLUP);      
+  pinMode(potPin, INPUT);              
+
+  attachInterrupt(digitalPinToInterrupt(encPhaseA_1), encInc_1, CHANGE); 
+  attachInterrupt(digitalPinToInterrupt(encPhaseB_1), encInc_1, CHANGE); 
+  attachInterrupt(digitalPinToInterrupt(encPhaseA_2), encInc_2, CHANGE); 
+  attachInterrupt(digitalPinToInterrupt(encPhaseB_2), encInc_2, CHANGE); 
+
+  Serial.begin(115200); // Increase the baud rate to accommodate high-frequency data streams
+  Serial.println(&quot;System Initialized. Waiting for input...&quot;);
+}
+
+void loop(){                              
+  digitalWrite(motorEnablePin_1, HIGH);  // Cut off the power supply to allow manual resetting of the robotic arm to zero position.        
+  digitalWrite(motorEnablePin_2, HIGH);          
+  buttonPressed = 0;                         
+
+  // Polling for button press
+  while (buttonPressed == 0) {                 
+    if (analogRead(blackButtonPin) &lt; 100) {      
+      buttonPressed = 1;                       
+    }
+    else if (analogRead(greenButtonPin) &lt; 100) { 
+      buttonPressed = 2;                       
+    }
+    delay(50);                               
+  }
+  
+  encCount_1 = 0;                             
+  encCount_2 = 0;                             
+  
+  digitalWrite(motorEnablePin_1, LOW);   // Lock the motor and prepare for operation 
+  digitalWrite(motorEnablePin_2, LOW);          
+   
+  // Microstepping Setup 1/8 here
+  digitalWrite(MSPin_1, LOW);                    
+  digitalWrite(MSPin_2, HIGH);                    
+  digitalWrite(MSPin_3, LOW);                    
+   
+  currentPos = 0;
+  currentStep_1 = 0; 
+  currentStep_2 = 0;
+   
+  Serial.println(&quot;Executing Trajectory...&quot;);
+
+  // Synchronous Blocking State Machine
+  while (currentPos &lt; lastPos)  {     
+    
+    // use pgm_read_word to read target step from Flash memo
+    desiredStep_1 = pgm_read_word(&amp;(trajectory[currentPos][0]));   
+    desiredStep_2 = pgm_read_word(&amp;(trajectory[currentPos][1]));    
+    
+    // =========== Motor 1 (Base) Control ===========
+    if (currentStep_1 &lt; desiredStep_1) {             
+      digitalWrite(motorDirPin_1, LOW);     // HIGH --&gt; LOW       
+      digitalWrite(motorStepPin_1, HIGH);           
+      delayMicroseconds(500); 
+      digitalWrite(motorStepPin_1, LOW); 
+      currentStep_1++; 
+    }
+    else if (currentStep_1 &gt; desiredStep_1) {
+      digitalWrite(motorDirPin_1, HIGH);    // LOW --&gt; HIGH        
+      digitalWrite(motorStepPin_1, HIGH);           
+      delayMicroseconds(500);
+      digitalWrite(motorStepPin_1, LOW);  
+      currentStep_1--; 
+    }
+
+    // =========== Motor 2 (Elbow) Control ===========
+    if (currentStep_2 &lt; desiredStep_2) {        
+      digitalWrite(motorDirPin_2, LOW);     // HIGH --&gt; LOW         
+      digitalWrite(motorStepPin_2, HIGH);           
+      delayMicroseconds(500);
+      digitalWrite(motorStepPin_2, LOW); 
+      currentStep_2++;  
+    }
+    else if (currentStep_2 &gt; desiredStep_2) {
+      digitalWrite(motorDirPin_2, HIGH);    // LOW --&gt; HIGH        
+      digitalWrite(motorStepPin_2, HIGH);           
+      delayMicroseconds(500);
+      digitalWrite(motorStepPin_2, LOW); 
+      currentStep_2--;  
+    }
+
+    // Synchronization barrier 
+    // Both motors must reach the current target before proceeding to the next point.
+    if (currentStep_1 == desiredStep_1 &amp;&amp; currentStep_2 == desiredStep_2) {  
+      currentPos++;
+    }
+     
+    delay(stepdt); // speed control
+    
+    // Reduce the frequency of debug logs to avoid slowdowns caused by blocking
+    if (currentPos % 100 == 0) {
+        Serial.print(&quot;Pos: &quot;); Serial.print(currentPos);
+        Serial.print(&quot; | Enc1: &quot;); Serial.print(encCount_1);
+        Serial.print(&quot; | Enc2: &quot;); Serial.println(encCount_2);
+    }
+  }
+  
+  Serial.println(&quot;Run Complete.&quot;);
+  delay(1000);
+}
+
+// ===============================================================================================
+// Encoder interrupt function (for telemetry monitoring only, not involved in closed-loop control)
+// ===============================================================================================
+void encInc_1() {
+   static bool prevPhaseA;
+   static bool prevPhaseB;
+   bool currentPhaseA = digitalRead(encPhaseA_1);                                       
+   bool currentPhaseB = digitalRead(encPhaseB_1); 
+   if (currentPhaseA != prevPhaseA) {                                              
+     if (digitalRead(encPhaseA_1) == HIGH &amp;&amp; digitalRead(encPhaseB_1) == HIGH) encCount_1 ++;
+     else if (digitalRead(encPhaseA_1) == HIGH &amp;&amp; digitalRead(encPhaseB_1) == LOW) encCount_1 --;
+     else if (digitalRead(encPhaseA_1) == LOW &amp;&amp; digitalRead(encPhaseB_1) == HIGH) encCount_1 --;
+     else encCount_1 ++;
+   }
+   else if (currentPhaseB != prevPhaseB) {                                         
+     if (digitalRead(encPhaseA_1) == HIGH &amp;&amp; digitalRead(encPhaseB_1) == HIGH) encCount_1 --;
+     else if (digitalRead(encPhaseA_1) == HIGH &amp;&amp; digitalRead(encPhaseB_1) == LOW) encCount_1 ++;
+     else if (digitalRead(encPhaseA_1) == LOW &amp;&amp; digitalRead(encPhaseB_1) == HIGH) encCount_1 ++;
+     else encCount_1 --;
+   }
+   prevPhaseA = currentPhaseA; 
+   prevPhaseB = currentPhaseB;  
+}
+
+void encInc_2() {
+   static bool prevPhaseA;
+   static bool prevPhaseB;
+   bool currentPhaseA = digitalRead(encPhaseA_2);                                       
+   bool currentPhaseB = digitalRead(encPhaseB_2); 
+   if (currentPhaseA != prevPhaseA) {                                              
+     if (digitalRead(encPhaseA_2) == HIGH &amp;&amp; digitalRead(encPhaseB_2) == HIGH) encCount_2 ++;
+     else if (digitalRead(encPhaseA_2) == HIGH &amp;&amp; digitalRead(encPhaseB_2) == LOW) encCount_2 --;
+     else if (digitalRead(encPhaseA_2) == LOW &amp;&amp; digitalRead(encPhaseB_2) == HIGH) encCount_2 --;
+     else encCount_2 ++;
+   }
+   else if (currentPhaseB != prevPhaseB) {                                      
+     if (digitalRead(encPhaseA_2) == HIGH &amp;&amp; digitalRead(encPhaseB_2) == HIGH) encCount_2 --;
+     else if (digitalRead(encPhaseA_2) == HIGH &amp;&amp; digitalRead(encPhaseB_2) == LOW) encCount_2 ++;
+     else if (digitalRead(encPhaseA_2) == LOW &amp;&amp; digitalRead(encPhaseB_2) == HIGH) encCount_2 ++;
+     else encCount_2 --;
+   }
+   prevPhaseA = currentPhaseA; 
+   prevPhaseB = currentPhaseB;  
+}
+</code></pre>
+
+<!-- Download Bar -->
+                <div class="bg-slate-800 p-4 rounded-b-xl border-t border-slate-700 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <span class="text-slate-400 text-sm font-mono">
+                        <span class="text-leeds-accent">info:</span> 568 of 581 trajectory rows omitted above — download the complete sketch below.<br>
+                        <span class="text-amber-400">warn:</span> Keep the two .ino sketches in separate folders — the Arduino IDE compiles every .ino in a folder together, causing duplicate pin-definition errors (see run/readme.txt).
+                    </span>
+                    <a href="./run/run_SUCCESSFUL.ino" download class="inline-flex items-center gap-2 bg-leeds-primary hover:bg-blue-800 text-white px-5 py-2 rounded-md text-sm font-medium transition-colors shadow-sm shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Download run_SUCCESSFUL.ino
+                    </a>
+                </div>
+
+            </div>
+
+<!-- Final Run Arduino Code Block (fast) -->
+<div id="content-fast" class="code-content hidden">
+<pre class="rounded-b-xl m-0 shadow-lg text-sm max-h-[600px]"><code class="language-cpp">// MECH2636 Post-Success Speed-Run Attempt (NOT successful - archived for reference)
+// Team 4
+// Author: Yecheng &#x27;Geoffrey&#x27; WANG
+// Coarser 438-point trajectory + reduced step delay for a faster run time
+
+// ========================================================================
+// Must be included to store the 812-row super large array in Flash memory
+#include &lt;avr/pgmspace.h&gt; // Flash memory
+// ========================================================================
+
+// 1. Pin Setup
+// ==========Motor 1============
+int motorStepPin_1 = 5;     
+int motorDirPin_1 = 6;      
+int motorEnablePin_1 = 7;   
+// ---------Motor 2--------------
+int motorStepPin_2 = 2;     
+int motorDirPin_2 = 3;      
+int motorEnablePin_2 = 4;   
+// ===============================
+int MSPin_1 = 9;            
+int MSPin_2 = 10;           
+int MSPin_3 = 11;           
+int encPhaseA_1 = 18;       
+int encPhaseB_1 = 19;       
+int encPhaseA_2 = 20;       
+int encPhaseB_2 = 21;       
+int blackButtonPin = A9;    
+int greenButtonPin = A10;   
+int potPin = A8;            
+ 
+// 2. Variables
+volatile int encCount_1 = 0;            
+volatile int encCount_2 = 0;            
+int currentStep_1 = 0;                  
+int currentStep_2 = 0;                  
+int desiredStep_1 = 0;                  
+int desiredStep_2 = 0;                  
+int currentPos = 0;                     
+int lastPos = 438; // total lines of points                       
+int stepdt = 30;     // speed control - 40 for 400-600,30 for 800                
+int buttonPressed = 0;                  
+
+// =========================================================================
+//  581 lines of {motor1, motor2} to [812][2], PROGMEM automatically Flash
+//  + positive is ACW - anti clockwise
+// =========================================================================
+const int trajectory[438][2] PROGMEM = {
+{0,0},
+{1,0},
+{3,0},
+{4,-1},
+{6,-1},
+{7,-1},
+{9,-2},
+{10,-2},
+{12,-2},
+{13,-2},
+
+  // ... 425 intermediate rows omitted for display ...
+  // The complete 438-row trajectory is included in the downloadable sketch below.
+
+{53,-16},
+{55,-18},
+{57,-20}
+};
+
+// declare interrupt function
+void encInc_1();
+void encInc_2();
+
+void setup() {
+  pinMode(motorDirPin_1, OUTPUT);       
+  pinMode(motorEnablePin_1, OUTPUT);    
+  pinMode(motorStepPin_1, OUTPUT);      
+  pinMode(motorDirPin_2 , OUTPUT);      
+  pinMode(motorEnablePin_2, OUTPUT);    
+  pinMode(motorStepPin_2, OUTPUT);      
+  
+  pinMode(MSPin_1, OUTPUT);             
+  pinMode(MSPin_2, OUTPUT);             
+  pinMode(MSPin_3, OUTPUT);             
+  
+  pinMode(encPhaseA_1, INPUT);         
+  pinMode(encPhaseB_1, INPUT);         
+  pinMode(encPhaseA_2, INPUT);         
+  pinMode(encPhaseB_2, INPUT);         
+  
+  // Enable the internal pull-up resistor to prevent false triggering caused by floating button levels.
+  pinMode(blackButtonPin, INPUT_PULLUP);      
+  pinMode(greenButtonPin, INPUT_PULLUP);      
+  pinMode(potPin, INPUT);              
+
+  attachInterrupt(digitalPinToInterrupt(encPhaseA_1), encInc_1, CHANGE); 
+  attachInterrupt(digitalPinToInterrupt(encPhaseB_1), encInc_1, CHANGE); 
+  attachInterrupt(digitalPinToInterrupt(encPhaseA_2), encInc_2, CHANGE); 
+  attachInterrupt(digitalPinToInterrupt(encPhaseB_2), encInc_2, CHANGE); 
+
+  Serial.begin(115200); // Increase the baud rate to accommodate high-frequency data streams
+  Serial.println(&quot;System Initialized. Waiting for input...&quot;);
+}
+
+void loop(){                              
+  digitalWrite(motorEnablePin_1, HIGH);  // Cut off the power supply to allow manual resetting of the robotic arm to zero position.        
+  digitalWrite(motorEnablePin_2, HIGH);          
+  buttonPressed = 0;                         
+
+  // Polling for button press
+  while (buttonPressed == 0) {                 
+    if (analogRead(blackButtonPin) &lt; 100) {      
+      buttonPressed = 1;                       
+    }
+    else if (analogRead(greenButtonPin) &lt; 100) { 
+      buttonPressed = 2;                       
+    }
+    delay(50);                               
+  }
+  
+  encCount_1 = 0;                             
+  encCount_2 = 0;                             
+  
+  digitalWrite(motorEnablePin_1, LOW);   // Lock the motor and prepare for operation 
+  digitalWrite(motorEnablePin_2, LOW);          
+   
+  // Microstepping Setup 1/8 here
+  digitalWrite(MSPin_1, LOW);                    
+  digitalWrite(MSPin_2, HIGH);                    
+  digitalWrite(MSPin_3, LOW);                    
+   
+  currentPos = 0;
+  currentStep_1 = 0; 
+  currentStep_2 = 0;
+   
+  Serial.println(&quot;Executing Trajectory...&quot;);
+
+  // Synchronous Blocking State Machine
+  while (currentPos &lt; lastPos)  {     
+    
+    // use pgm_read_word to read target step from Flash memo
+    desiredStep_1 = pgm_read_word(&amp;(trajectory[currentPos][0]));   
+    desiredStep_2 = pgm_read_word(&amp;(trajectory[currentPos][1]));    
+    
+    // =========== Motor 1 (Base) Control ===========
+    if (currentStep_1 &lt; desiredStep_1) {             
+      digitalWrite(motorDirPin_1, LOW);     // HIGH --&gt; LOW       
+      digitalWrite(motorStepPin_1, HIGH);           
+      delayMicroseconds(500); 
+      digitalWrite(motorStepPin_1, LOW); 
+      currentStep_1++; 
+    }
+    else if (currentStep_1 &gt; desiredStep_1) {
+      digitalWrite(motorDirPin_1, HIGH);    // LOW --&gt; HIGH        
+      digitalWrite(motorStepPin_1, HIGH);           
+      delayMicroseconds(500);
+      digitalWrite(motorStepPin_1, LOW);  
+      currentStep_1--; 
+    }
+
+    // =========== Motor 2 (Elbow) Control ===========
+    if (currentStep_2 &lt; desiredStep_2) {        
+      digitalWrite(motorDirPin_2, LOW);     // HIGH --&gt; LOW         
+      digitalWrite(motorStepPin_2, HIGH);           
+      delayMicroseconds(500);
+      digitalWrite(motorStepPin_2, LOW); 
+      currentStep_2++;  
+    }
+    else if (currentStep_2 &gt; desiredStep_2) {
+      digitalWrite(motorDirPin_2, HIGH);    // LOW --&gt; HIGH        
+      digitalWrite(motorStepPin_2, HIGH);           
+      delayMicroseconds(500);
+      digitalWrite(motorStepPin_2, LOW); 
+      currentStep_2--;  
+    }
+
+    // Synchronization barrier 
+    // Both motors must reach the current target before proceeding to the next point.
+    if (currentStep_1 == desiredStep_1 &amp;&amp; currentStep_2 == desiredStep_2) {  
+      currentPos++;
+    }
+     
+    delay(stepdt); // speed control
+    
+    // Reduce the frequency of debug logs to avoid slowdowns caused by blocking
+    if (currentPos % 100 == 0) {
+        Serial.print(&quot;Pos: &quot;); Serial.print(currentPos);
+        Serial.print(&quot; | Enc1: &quot;); Serial.print(encCount_1);
+        Serial.print(&quot; | Enc2: &quot;); Serial.println(encCount_2);
+    }
+  }
+  
+  Serial.println(&quot;Run Complete.&quot;);
+  delay(1000);
+}
+
+// ===============================================================================================
+// Encoder interrupt function (for telemetry monitoring only, not involved in closed-loop control)
+// ===============================================================================================
+void encInc_1() {
+   static bool prevPhaseA;
+   static bool prevPhaseB;
+   bool currentPhaseA = digitalRead(encPhaseA_1);                                       
+   bool currentPhaseB = digitalRead(encPhaseB_1); 
+   if (currentPhaseA != prevPhaseA) {                                              
+     if (digitalRead(encPhaseA_1) == HIGH &amp;&amp; digitalRead(encPhaseB_1) == HIGH) encCount_1 ++;
+     else if (digitalRead(encPhaseA_1) == HIGH &amp;&amp; digitalRead(encPhaseB_1) == LOW) encCount_1 --;
+     else if (digitalRead(encPhaseA_1) == LOW &amp;&amp; digitalRead(encPhaseB_1) == HIGH) encCount_1 --;
+     else encCount_1 ++;
+   }
+   else if (currentPhaseB != prevPhaseB) {                                         
+     if (digitalRead(encPhaseA_1) == HIGH &amp;&amp; digitalRead(encPhaseB_1) == HIGH) encCount_1 --;
+     else if (digitalRead(encPhaseA_1) == HIGH &amp;&amp; digitalRead(encPhaseB_1) == LOW) encCount_1 ++;
+     else if (digitalRead(encPhaseA_1) == LOW &amp;&amp; digitalRead(encPhaseB_1) == HIGH) encCount_1 ++;
+     else encCount_1 --;
+   }
+   prevPhaseA = currentPhaseA; 
+   prevPhaseB = currentPhaseB;  
+}
+
+void encInc_2() {
+   static bool prevPhaseA;
+   static bool prevPhaseB;
+   bool currentPhaseA = digitalRead(encPhaseA_2);                                       
+   bool currentPhaseB = digitalRead(encPhaseB_2); 
+   if (currentPhaseA != prevPhaseA) {                                              
+     if (digitalRead(encPhaseA_2) == HIGH &amp;&amp; digitalRead(encPhaseB_2) == HIGH) encCount_2 ++;
+     else if (digitalRead(encPhaseA_2) == HIGH &amp;&amp; digitalRead(encPhaseB_2) == LOW) encCount_2 --;
+     else if (digitalRead(encPhaseA_2) == LOW &amp;&amp; digitalRead(encPhaseB_2) == HIGH) encCount_2 --;
+     else encCount_2 ++;
+   }
+   else if (currentPhaseB != prevPhaseB) {                                      
+     if (digitalRead(encPhaseA_2) == HIGH &amp;&amp; digitalRead(encPhaseB_2) == HIGH) encCount_2 --;
+     else if (digitalRead(encPhaseA_2) == HIGH &amp;&amp; digitalRead(encPhaseB_2) == LOW) encCount_2 ++;
+     else if (digitalRead(encPhaseA_2) == LOW &amp;&amp; digitalRead(encPhaseB_2) == HIGH) encCount_2 ++;
+     else encCount_2 --;
+   }
+   prevPhaseA = currentPhaseA; 
+   prevPhaseB = currentPhaseB;  
+}
+</code></pre>
+
+<!-- Download Bar -->
+                <div class="bg-slate-800 p-4 rounded-b-xl border-t border-slate-700 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <span class="text-slate-400 text-sm font-mono">
+                        <span class="text-leeds-accent">info:</span> 425 of 438 trajectory rows omitted above — download the complete sketch below.<br>
+                        <span class="text-amber-400">warn:</span> This speed-run variant did not complete successfully on the rig; it is archived for reference only.
+                    </span>
+                    <a href="./run/run-2fast.ino" download class="inline-flex items-center gap-2 bg-leeds-primary hover:bg-blue-800 text-white px-5 py-2 rounded-md text-sm font-medium transition-colors shadow-sm shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Download run-2fast.ino
                     </a>
                 </div>
 
